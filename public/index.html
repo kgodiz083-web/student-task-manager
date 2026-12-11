@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Task Manager | ITE 109 Final Project</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Student Task Manager</h1>
+        <p class="subtitle">Keep track of your assignments and daily tasks.</p>
+      </div>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="stats-grid" aria-label="Task statistics">
+      <div class="stat-card">
+        <span class="stat-label">Total Tasks</span>
+        <strong id="totalCount" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Pending</span>
+        <strong id="pendingCount" class="stat-value pending">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Completed</span>
+        <strong id="completedCount" class="stat-value done">0</strong>
+      </div>
+    </section>
+
+    <!-- Feedback Banner (Success / Error) -->
+    <div id="feedbackBanner" class="feedback hidden" role="status" aria-live="polite"></div>
+
+    <!-- 3-Hour Deadline Reminder Banner -->
+    <div id="reminderBanner" class="reminder-banner hidden" role="alert"></div>
+
+    <!-- Create Task Form -->
+    <section class="card">
+      <h2>Add New Task</h2>
+      <form id="createForm" class="create-form" novalidate>
+        <div class="input-group">
+          <input
+            id="taskInput"
+            type="text"
+            placeholder="Enter a new task..."
+            maxlength="140"
+            aria-label="New task title"
+          />
+          <input
+            id="deadlineInput"
+            type="date"
+            aria-label="Task deadline"
+            title="Optional deadline date"
+          />
+          <button id="addBtn" class="btn btn-primary" type="submit">+ Add Task</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Task List -->
+    <section class="card">
+      <div class="list-header">
+        <h2>My Tasks</h2>
+        <div class="filter-group" role="tablist" aria-label="Filter tasks">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="pending" type="button">Pending</button>
+          <button class="filter-btn" data-filter="completed" type="button">Completed</button>
+        </div>
+      </div>
+
+      <div id="loadingIndicator" class="loading hidden">
+        <span class="spinner"></span>
+        <span>Communicating with DummyJSON REST API...</span>
+      </div>
+
+      <ul id="taskList" class="task-list"></ul>
+      <p id="emptyState" class="empty-state hidden">No tasks yet. Add your first task above!</p>
+    </section>
+  </div>
+
+  <!-- Edit Task Modal -->
+  <div id="editModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h2 id="editModalTitle">Edit Task</h2>
+      <form id="editForm" novalidate>
+        <input id="editTaskId" type="hidden" />
+        <label class="field-label" for="editTaskInput">Task Description</label>
+        <input id="editTaskInput" type="text" maxlength="140" />
+        <label class="field-label" for="editDeadlineInput">Deadline (Optional)</label>
+        <input id="editDeadlineInput" type="date" />
+        <label class="checkbox-inline modal-checkbox">
+          <input id="editCompletedInput" type="checkbox" />
+          <span>Mark as Completed</span>
+        </label>
+        <div class="modal-actions">
+          <button id="cancelEditBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

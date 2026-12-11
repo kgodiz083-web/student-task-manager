@@ -1,0 +1,16 @@
+{
+  "name": "student-task-manager",
+  "version": "1.0.0",
+  "description": "ITE 109 Final Project - Personal Student Task Manager integrating DummyJSON Todos REST API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "crud",
+    "rest-api",
+    "ite109",
+    "systems-integration"
+  ],
+  "license": "ISC"
+}
