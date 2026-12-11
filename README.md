@@ -2,6 +2,15 @@
 
 A personal CRUD web application for students to manage their tasks, built with **Node.js** (zero external dependencies) and integrated with the **DummyJSON Todos REST API** (`https://dummyjson.com/todos`).
 
+## Group Members & Designated Roles
+
+| Member | Designated Role | Responsibilities |
+| :--- | :--- | :--- |
+| **Pradel** | Backend & API Integration Lead | Built `server.js` and integrated `POST`, `GET`, `PUT`, and `DELETE` endpoints with DummyJSON |
+| **Pandita** | UI/UX & Frontend Developer | Built `index.html`, `styles.css`, and `app.js` (CRUD UI, filters, modal, deadline alerts) |
+| **Godiz** | Postman & Data Mapping Lead | Tested all API requests in Postman and prepared `Groupnumber_API_DataMapping.pdf` |
+| **Garcia** | Documentation & Testing Lead | Tested normal/invalid inputs on `localhost`, verified code comments/`README.md`, and prepared slides |
+
 ## How to Run on Localhost
 
 1. Open a terminal in this project folder.
